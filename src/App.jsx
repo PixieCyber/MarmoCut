@@ -1,122 +1,144 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import ChapaForm from './components/ChapaForm.jsx';
+import PecasForm from './components/PecasForm.jsx';
+import { useMemo } from 'react';
+import Resumo from './components/Resumo.jsx';
+import { cm, mm, uid } from './units.js';
+import PlanoChapa from './components/PlanoChapa.jsx';
+import {  m2, pct } from './units.js';
+import { ALGORITMOS, compareAlgorithms, optimize } from './optimizer.js';
+import Comparacao from './components/Comparacao.jsx';
+import { exportarCsv } from './exportCsv.js';
 
-function App() {
-  const [count, setCount] = useState(0)
+const CONFIG_INICIAL = { nome: 'Granito', largura: 300, altura: 160, preco: 450, disco: 0.4, refilo: 1 };
+
+export default function App() {
+  const [config, setConfig] = useState(CONFIG_INICIAL);
+
+  const mudarConfig = (campo, valor) => setConfig((atual) => ({ ...atual, [campo]: valor }));
+   const [pieces, setPieces] = useState([]);
+     const [aba, setAba] = useState(0);
+    const [algoritmo, setAlgoritmo] = useState('auto');
+
+  const adicionarPeca = () =>
+    setPieces((lista) => [
+      ...lista,
+      { id: uid(), label: `Peça ${lista.length + 1}`, width: 50, height: 30, qty: 1, rotate: true },
+    ]);
+
+  const atualizarPeca = (id, mudancas) =>
+    setPieces((lista) => lista.map((p) => (p.id === id ? { ...p, ...mudancas } : p)));
+
+  const removerPeca = (id) => setPieces((lista) => lista.filter((p) => p.id !== id));
+  // Monta os dados no formato do otimizador: tudo em milímetros.
+  const entrada = useMemo(
+    () => ({
+      sheet: { width: mm(config.largura), height: mm(config.altura) },
+      kerf: mm(config.disco),
+      trim: mm(config.refilo),
+      pieces: pieces.map((p) => ({
+        ...p,
+        width: mm(p.width),
+        height: mm(p.height),
+        qty: Math.max(0, Math.floor(Number(p.qty) || 0)),
+      })),
+    }),
+    [config, pieces],
+  );
+
+  // Roda o algoritmo. O useMemo só refaz o cálculo quando "entrada" muda.
+  const resultado = useMemo(() => optimize({ ...entrada, algorithm: algoritmo }), [entrada, algoritmo]);
+  const comparacao = useMemo(() => compareAlgorithms(entrada), [entrada]);
+    // Se o número de chapas diminuir, a aba escolhida pode deixar de existir.
+  const abaAtual = Math.min(aba, Math.max(0, resultado.sheets.length - 1));
+  const plano = resultado.sheets[abaAtual];
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    <div className="app">
+      <header className="top">
         <div>
-          <h1>Get started</h1>
+          <h1>MarmoCut</h1>
+          <p>Plano de corte para chapas de pedra</p>
+        </div>
+                <div className="actions">
+          <button className="ghost" disabled={!resultado.sheetCount} onClick={() => exportarCsv(resultado)}>
+            Exportar CSV
+          </button>
+          <button disabled={!resultado.sheetCount} onClick={() => window.print()}>
+            Imprimir / PDF
+          </button>
+        </div>
+      </header>
+
+      <main className="layout">
+        <aside className="panel no-print">
+          <ChapaForm config={config} onChange={mudarConfig} />
+                    <PecasForm
+            pieces={pieces}
+            onAdd={adicionarPeca}
+            onUpdate={atualizarPeca}
+            onRemove={removerPeca}
+          />
+        </aside>
+
+        <section className="result">
           <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+                      {resultado.error && <div className="alert">{resultado.error}</div>}
+
+          {resultado.unplaced.length > 0 && (
+            <div className="alert">
+              {resultado.unplaced.length} peça(s) não cabem na chapa:{' '}
+              {[...new Set(resultado.unplaced.map((u) => `${u.label} (${cm(u.w)} × ${cm(u.h)})`))].join(', ')}
+            </div>
+          )}
+
+          <Resumo resultado={resultado} areaChapa={entrada.sheet.width * entrada.sheet.height} preco={config.preco} />
+                              <div className="toolbar no-print">
+            <label className="field">
+              Algoritmo
+              <select value={algoritmo} onChange={(e) => setAlgoritmo(e.target.value)}>
+                {Object.entries(ALGORITMOS).map(([id, def]) => (
+                  <option key={id} value={id}>
+                    {def.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="no-print">
+          <Comparacao linhas={comparacao} ativo={algoritmo} onEscolher={setAlgoritmo} />
+          </div>
+                    {resultado.sheetCount > 0 && (
+            <>
+              <div className="tabs" role="tablist">
+                {resultado.sheets.map((s, i) => (
+                  <button
+                    key={s.index}
+                    role="tab"
+                    aria-selected={i === abaAtual}
+                    className={i === abaAtual ? 'tab on' : 'tab'}
+                    onClick={() => setAba(i)}
+                  >
+                    Chapa {s.index} <small>{pct(s.utilization)}</small>
+                  </button>
+                ))}
+              </div>
+
+              <PlanoChapa chapa={entrada.sheet} plano={plano} refilo={entrada.trim} />
+              <p className="caption">
+                Aproveitamento {pct(plano.utilization)} · {plano.placed.length} peças · área aproveitada{' '}
+                {m2(plano.usedArea)} m²
+              </p>
+            </>
+          )}
+
+          {!resultado.sheetCount && !resultado.error && (
+            <div className="empty">Adicione peças para gerar o plano de corte.</div>
+          )}
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        </section>
+      </main>
+    </div>
+  );
 }
 
-export default App
