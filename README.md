@@ -11,7 +11,7 @@
 <br/><br/>
 
 ![Status](https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-1e1b4b?style=for-the-badge&labelColor=4b5563)
-![Sprint](https://img.shields.io/badge/SPRINT-0%20CONCLU%C3%8DDA-1e1b4b?style=for-the-badge&labelColor=4b5563)
+![Sprint](https://img.shields.io/badge/SPRINTS-0%20E%201%20CONCLU%C3%8DDAS-1e1b4b?style=for-the-badge&labelColor=4b5563)
 ![React](https://img.shields.io/badge/REACT-1e1b4b?style=for-the-badge&logo=react&logoColor=a78bfa&labelColor=4b5563)
 ![Vite](https://img.shields.io/badge/VITE-1e1b4b?style=for-the-badge&logo=vite&logoColor=a78bfa&labelColor=4b5563)
 
@@ -34,7 +34,7 @@ Em uma marmoraria, cada chapa custa caro, e a forma como as peças são distribu
 
 O MarmoCut recebe o tamanho da chapa e a lista de peças, calcula como encaixar tudo no menor número de chapas, mostra o plano de corte na tela, informa o aproveitamento e o custo, e gera o material para imprimir.
 
-> **Status:** em desenvolvimento. Sprint 0 (fundação) concluída; a próxima é a Sprint 1 (motor de corte).
+> **Status:** em desenvolvimento. Sprints 0 (fundação) e 1 (motor de corte) concluídas; a próxima é a Sprint 2 (MVP visual).
 
 **Demo:** [marmo-cut.vercel.app](https://marmo-cut.vercel.app)
 
@@ -61,25 +61,25 @@ O otimizador usará **corte em guilhotina**, o tipo de corte que uma serra de po
 
 ## Funcionalidades
 
-### Implementadas (Sprint 0)
+### Implementadas
 
 - [x] Projeto React + Vite criado
 - [x] Repositório no GitHub
 - [x] Deploy na Vercel
+- [x] Otimização automática de corte (guilhotina), com disco, refilo e rotação opcional por peça
+- [x] Vários algoritmos de otimização, com comparação para ficar com o melhor resultado
+- [x] Testes automáticos do algoritmo
 
 ### Planejadas
 
 - [ ] Cadastro de chapa (medidas, preço por m², disco e refilo)
 - [ ] Lista de peças com quantidade e rotação opcional por peça
-- [ ] Otimização automática de corte (guilhotina)
-- [ ] Vários algoritmos de otimização, para comparar e ficar com o melhor resultado
 - [ ] Cálculo automático da área das peças, do comprimento de corte e do comprimento das bordas
 - [ ] Plano de corte visual, com uma aba por chapa
 - [ ] Exibição das sobras reaproveitáveis
 - [ ] Aproveitamento por chapa e total
 - [ ] Custo das chapas inteiras e do material aproveitado
 - [ ] Impressão em PDF e exportação em CSV
-- [ ] Testes automáticos do algoritmo
 - [ ] Projetos salvos (criar, abrir, duplicar e excluir)
 - [ ] Cadastro de clientes e de materiais
 - [ ] Integração com o MarmorePro: o motor de corte vira um módulo do sistema de orçamentos
@@ -113,7 +113,7 @@ O projeto é organizado em sprints (Scrum).
 | Sprint | Objetivo | Entregas | Status |
 | :---: | --- | --- | :---: |
 | 0 | Fundação | Projeto React + Vite, repositório no GitHub, deploy na Vercel | Concluída |
-| 1 | Motor de corte | Algoritmo de guilhotina, disco e refilo, rotação opcional, testes, vários algoritmos | Planejado |
+| 1 | Motor de corte | Algoritmo de guilhotina, disco e refilo, rotação opcional, testes, vários algoritmos | Concluída |
 | 2 | MVP visual | Formulário, plano em SVG, custos, CSV e impressão em PDF | Planejado |
 | 3 | Projetos e MarmorePro | Projetos salvos, integração com o MarmorePro, planos vinculados ao cliente, informações do pedido, importação CSV/Excel | Planejado |
 | 4 | Marmoraria | Múltiplas chapas, estoque de sobras, cotas, lista de cortes, recortes, acabamento de bordas, veio | Planejado |
