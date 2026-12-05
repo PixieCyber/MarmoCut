@@ -36,7 +36,7 @@ O MarmoCut recebe o tamanho da chapa e a lista de peças, calcula como encaixar 
 
 > **Status:** em desenvolvimento, na Sprint 0 (fundação do projeto).
 
-**Demo:** _(link da Vercel após o deploy)_
+**Demo:** https://marmo-cut.vercel.app/
 
 <img src="assets/divider.svg" alt="" width="100%" />
 
