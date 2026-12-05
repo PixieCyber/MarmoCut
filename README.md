@@ -11,7 +11,7 @@
 <br/><br/>
 
 ![Status](https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-1e1b4b?style=for-the-badge&labelColor=4b5563)
-![Sprint](https://img.shields.io/badge/SPRINT-0-1e1b4b?style=for-the-badge&labelColor=4b5563)
+![Sprint](https://img.shields.io/badge/SPRINT-0%20CONCLU%C3%8DDA-1e1b4b?style=for-the-badge&labelColor=4b5563)
 ![React](https://img.shields.io/badge/REACT-1e1b4b?style=for-the-badge&logo=react&logoColor=a78bfa&labelColor=4b5563)
 ![Vite](https://img.shields.io/badge/VITE-1e1b4b?style=for-the-badge&logo=vite&logoColor=a78bfa&labelColor=4b5563)
 
@@ -34,9 +34,9 @@ Em uma marmoraria, cada chapa custa caro, e a forma como as peças são distribu
 
 O MarmoCut recebe o tamanho da chapa e a lista de peças, calcula como encaixar tudo no menor número de chapas, mostra o plano de corte na tela, informa o aproveitamento e o custo, e gera o material para imprimir.
 
-> **Status:** em desenvolvimento, na Sprint 0 (fundação do projeto).
+> **Status:** em desenvolvimento. Sprint 0 (fundação) concluída; a próxima é a Sprint 1 (motor de corte).
 
-**Demo:** https://marmo-cut.vercel.app/
+**Demo:** [marmo-cut.vercel.app](https://marmo-cut.vercel.app)
 
 <img src="assets/divider.svg" alt="" width="100%" />
 
@@ -65,13 +65,15 @@ O otimizador usará **corte em guilhotina**, o tipo de corte que uma serra de po
 
 - [x] Projeto React + Vite criado
 - [x] Repositório no GitHub
-- [ ] Deploy na Vercel
+- [x] Deploy na Vercel
 
 ### Planejadas
 
 - [ ] Cadastro de chapa (medidas, preço por m², disco e refilo)
 - [ ] Lista de peças com quantidade e rotação opcional por peça
 - [ ] Otimização automática de corte (guilhotina)
+- [ ] Vários algoritmos de otimização, para comparar e ficar com o melhor resultado
+- [ ] Cálculo automático da área das peças, do comprimento de corte e do comprimento das bordas
 - [ ] Plano de corte visual, com uma aba por chapa
 - [ ] Exibição das sobras reaproveitáveis
 - [ ] Aproveitamento por chapa e total
@@ -80,13 +82,26 @@ O otimizador usará **corte em guilhotina**, o tipo de corte que uma serra de po
 - [ ] Testes automáticos do algoritmo
 - [ ] Projetos salvos (criar, abrir, duplicar e excluir)
 - [ ] Cadastro de clientes e de materiais
+- [ ] Integração com o MarmorePro: o motor de corte vira um módulo do sistema de orçamentos
+- [ ] Projetos de corte vinculados ao cliente do MarmorePro (planos listados na ficha do cliente)
+- [ ] Plano de corte alimentando o orçamento (quantidade de chapas e custo do material)
 - [ ] Várias chapas de tamanhos diferentes no mesmo plano
 - [ ] Estoque de sobras reaproveitáveis
 - [ ] Cotas nas peças e lista de cortes na ordem de execução
+- [ ] Edição manual do plano de corte: arrastar peças, girar 90°, fixar peças no lugar e deixar o algoritmo encaixar o resto
+- [ ] Avisos de peça fora da chapa ou sobreposta a outra
+- [ ] Acabamento de bordas por lado da peça (por exemplo, borda polida ou reta)
+- [ ] Informações do pedido (cliente, pedido, material, data e prazo)
+- [ ] Importação da lista de peças por CSV ou Excel
+- [ ] Salvar e reutilizar a lista de peças e os parâmetros de corte
+- [ ] Sentido do veio por peça e por chapa
+- [ ] Vários materiais e espessuras (granito, mármore, quartzo)
 - [ ] Recortes de cuba e cooktop
 - [ ] Orçamento em PDF com a logo da marmoraria
 - [ ] Etiquetas para identificar as peças cortadas
-- [ ] Integração com o sistema de orçamentos MarmorePro
+- [ ] Relatório completo em PDF (plano, lista de peças, áreas, cortes, bordas e custos)
+- [ ] Orçamento com mão de obra e preço por m²
+- [ ] Uso no celular e no tablet, com opção de instalar como app (PWA)
 - [ ] Login e dados na nuvem
 
 <img src="assets/divider.svg" alt="" width="100%" />
@@ -97,13 +112,14 @@ O projeto é organizado em sprints (Scrum).
 
 | Sprint | Objetivo | Entregas | Status |
 | :---: | --- | --- | :---: |
-| 0 | Fundação | Projeto React + Vite, repositório no GitHub, deploy na Vercel | Em andamento |
-| 1 | Motor de corte | Algoritmo de guilhotina, disco e refilo, rotação opcional, testes | Planejado |
+| 0 | Fundação | Projeto React + Vite, repositório no GitHub, deploy na Vercel | Concluída |
+| 1 | Motor de corte | Algoritmo de guilhotina, disco e refilo, rotação opcional, testes, vários algoritmos | Planejado |
 | 2 | MVP visual | Formulário, plano em SVG, custos, CSV e impressão em PDF | Planejado |
-| 3 | Projetos salvos | Projetos, clientes e materiais, persistência no banco | Planejado |
-| 4 | Marmoraria | Múltiplas chapas, estoque de sobras, cotas, lista de cortes, recortes | Planejado |
-| 5 | Orçamento e etiquetas | Orçamento em PDF, etiquetas, integração com o MarmorePro | Planejado |
-| 6 | Beta | Login, testes com marmorarias reais, correções e lançamento | Planejado |
+| 3 | Projetos e MarmorePro | Projetos salvos, integração com o MarmorePro, planos vinculados ao cliente, informações do pedido, importação CSV/Excel | Planejado |
+| 4 | Marmoraria | Múltiplas chapas, estoque de sobras, cotas, lista de cortes, recortes, acabamento de bordas, veio | Planejado |
+| 5 | Edição e relatórios | Edição manual do plano, relatório completo em PDF, etiquetas | Planejado |
+| 6 | Orçamento e nuvem | Plano de corte alimentando o orçamento, mão de obra, dados na nuvem, PWA | Planejado |
+| 7 | Beta | Login, testes com marmorarias reais, correções e lançamento | Planejado |
 
 **Definition of Done:** testes passando, build sem erros, funciona no celular e publicado na Vercel.
 
