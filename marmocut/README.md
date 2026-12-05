@@ -1,16 +1,147 @@
-# React + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<img src="assets/banner.svg" alt="MarmoCut - plano de corte para chapas de pedra" width="100%" />
 
-Currently, two official plugins are available:
+<br/>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Otimizador de plano de corte para marmorarias.**
 
-## React Compiler
+<em>Transformando chapas em peças e peças em menos desperdício.</em>
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+<br/><br/>
 
-## Expanding the ESLint configuration
+![Status](https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-1e1b4b?style=for-the-badge&labelColor=4b5563)
+![Sprint](https://img.shields.io/badge/SPRINT-0-1e1b4b?style=for-the-badge&labelColor=4b5563)
+![React](https://img.shields.io/badge/REACT-1e1b4b?style=for-the-badge&logo=react&logoColor=a78bfa&labelColor=4b5563)
+![Vite](https://img.shields.io/badge/VITE-1e1b4b?style=for-the-badge&logo=vite&logoColor=a78bfa&labelColor=4b5563)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+<br/>
+
+[![O problema](https://img.shields.io/badge/O%20problema-8b5cf6?style=flat-square)](#o-problema)
+[![Como funciona](https://img.shields.io/badge/Como%20funciona-8b5cf6?style=flat-square)](#como-vai-funcionar)
+[![Funcionalidades](https://img.shields.io/badge/Funcionalidades-8b5cf6?style=flat-square)](#funcionalidades)
+[![Roadmap](https://img.shields.io/badge/Roadmap-8b5cf6?style=flat-square)](#roadmap)
+[![Stack](https://img.shields.io/badge/Stack-8b5cf6?style=flat-square)](#tecnologias)
+[![Rodar](https://img.shields.io/badge/Rodar-8b5cf6?style=flat-square)](#como-rodar-localmente)
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+</div>
+
+## O problema
+
+Em uma marmoraria, cada chapa custa caro, e a forma como as peças são distribuídas nela define quanto material é desperdiçado. Fazer esse encaixe no papel ou "de cabeça" é lento e costuma deixar sobras que ninguém consegue reaproveitar.
+
+O MarmoCut recebe o tamanho da chapa e a lista de peças, calcula como encaixar tudo no menor número de chapas, mostra o plano de corte na tela, informa o aproveitamento e o custo, e gera o material para imprimir.
+
+> **Status:** em desenvolvimento, na Sprint 0 (fundação do projeto).
+
+**Demo:** _(link da Vercel após o deploy)_
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+## Como vai funcionar
+
+1. **Cadastrar a chapa:** largura, altura, preço por m², espessura do disco de corte e margem de refilo.
+2. **Cadastrar as peças:** nome, largura, altura, quantidade e se a peça pode ser girada 90° (desmarcada quando precisa seguir o sentido do veio da pedra).
+3. **Ver o plano de corte:** o app posiciona as peças em uma ou mais chapas, mostra as sobras e calcula o aproveitamento.
+4. **Usar o resultado:** imprimir em PDF, exportar em CSV e conferir o custo das chapas.
+
+### Algoritmo planejado
+
+O otimizador usará **corte em guilhotina**, o tipo de corte que uma serra de ponte faz: sempre uma linha reta de ponta a ponta do pedaço de chapa que está sendo cortado.
+
+- Manter uma lista de retângulos livres em cada chapa e dividi-los a cada peça posicionada.
+- Descontar a espessura do disco (_kerf_) de cada corte e a margem de refilo das bordas.
+- Testar várias estratégias de ordenação, encaixe e divisão, e ficar com a melhor.
+- Critério de escolha: **1)** menor número de chapas; **2)** maior sobra única reaproveitável.
+- Avisar quando uma peça não couber na chapa, sem travar o resto do plano.
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+## Funcionalidades
+
+### Implementadas (Sprint 0)
+
+- [x] Projeto React + Vite criado
+- [x] Repositório no GitHub
+- [ ] Deploy na Vercel
+
+### Planejadas
+
+- [ ] Cadastro de chapa (medidas, preço por m², disco e refilo)
+- [ ] Lista de peças com quantidade e rotação opcional por peça
+- [ ] Otimização automática de corte (guilhotina)
+- [ ] Plano de corte visual, com uma aba por chapa
+- [ ] Exibição das sobras reaproveitáveis
+- [ ] Aproveitamento por chapa e total
+- [ ] Custo das chapas inteiras e do material aproveitado
+- [ ] Impressão em PDF e exportação em CSV
+- [ ] Testes automáticos do algoritmo
+- [ ] Projetos salvos (criar, abrir, duplicar e excluir)
+- [ ] Cadastro de clientes e de materiais
+- [ ] Várias chapas de tamanhos diferentes no mesmo plano
+- [ ] Estoque de sobras reaproveitáveis
+- [ ] Cotas nas peças e lista de cortes na ordem de execução
+- [ ] Recortes de cuba e cooktop
+- [ ] Orçamento em PDF com a logo da marmoraria
+- [ ] Etiquetas para identificar as peças cortadas
+- [ ] Integração com o sistema de orçamentos MarmorePro
+- [ ] Login e dados na nuvem
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+## Roadmap
+
+O projeto é organizado em sprints (Scrum).
+
+| Sprint | Objetivo | Entregas | Status |
+| :---: | --- | --- | :---: |
+| 0 | Fundação | Projeto React + Vite, repositório no GitHub, deploy na Vercel | Em andamento |
+| 1 | Motor de corte | Algoritmo de guilhotina, disco e refilo, rotação opcional, testes | Planejado |
+| 2 | MVP visual | Formulário, plano em SVG, custos, CSV e impressão em PDF | Planejado |
+| 3 | Projetos salvos | Projetos, clientes e materiais, persistência no banco | Planejado |
+| 4 | Marmoraria | Múltiplas chapas, estoque de sobras, cotas, lista de cortes, recortes | Planejado |
+| 5 | Orçamento e etiquetas | Orçamento em PDF, etiquetas, integração com o MarmorePro | Planejado |
+| 6 | Beta | Login, testes com marmorarias reais, correções e lançamento | Planejado |
+
+**Definition of Done:** testes passando, build sem erros, funciona no celular e publicado na Vercel.
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+## Tecnologias
+
+![React](https://img.shields.io/badge/React-1e1b4b?style=for-the-badge&logo=react&logoColor=a78bfa&labelColor=4b5563)
+![Vite](https://img.shields.io/badge/Vite-1e1b4b?style=for-the-badge&logo=vite&logoColor=a78bfa&labelColor=4b5563)
+![ESLint](https://img.shields.io/badge/ESLint-1e1b4b?style=for-the-badge&logo=eslint&logoColor=a78bfa&labelColor=4b5563)
+![JavaScript](https://img.shields.io/badge/JavaScript-1e1b4b?style=for-the-badge&logo=javascript&logoColor=a78bfa&labelColor=4b5563)
+![Vercel](https://img.shields.io/badge/Vercel-1e1b4b?style=for-the-badge&logo=vercel&logoColor=a78bfa&labelColor=4b5563)
+
+## Como rodar localmente
+
+Requisitos: [Node.js](https://nodejs.org/) 20 ou mais novo e Git.
+
+```bash
+git clone https://github.com/PixieCyber/marmocut.git
+cd marmocut
+npm install
+npm run dev
+```
+
+Abra o endereço que aparecer no terminal (normalmente `http://localhost:5173`).
+
+Para gerar a versão de produção:
+
+```bash
+npm run build
+```
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+<div align="center">
+
+**Gabrielly Santos Nunes** · Full Stack Developer em formação
+
+[![GitHub](https://img.shields.io/badge/GITHUB-PIXIECYBER-1e1b4b?style=for-the-badge&logo=github&logoColor=white&labelColor=4b5563)](https://github.com/PixieCyber)
+
+</div>
