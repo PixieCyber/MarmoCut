@@ -11,7 +11,7 @@
 <br/><br/>
 
 ![Status](https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-1e1b4b?style=for-the-badge&labelColor=4b5563)
-![Sprint](https://img.shields.io/badge/SPRINTS-0%20A%202%20CONCLU%C3%8DDAS-1e1b4b?style=for-the-badge&labelColor=4b5563)
+![Sprint](https://img.shields.io/badge/SPRINTS-0%20A%203%20CONCLU%C3%8DDAS-1e1b4b?style=for-the-badge&labelColor=4b5563)
 ![React](https://img.shields.io/badge/REACT-1e1b4b?style=for-the-badge&logo=react&logoColor=a78bfa&labelColor=4b5563)
 ![Vite](https://img.shields.io/badge/VITE-1e1b4b?style=for-the-badge&logo=vite&logoColor=a78bfa&labelColor=4b5563)
 
@@ -34,7 +34,7 @@ Em uma marmoraria, cada chapa custa caro, e a forma como as peças são distribu
 
 O MarmoCut recebe o tamanho da chapa e a lista de peças, calcula como encaixar tudo no menor número de chapas, mostra o plano de corte na tela, informa o aproveitamento e o custo, e gera o material para imprimir.
 
-> **Status:** em desenvolvimento. Sprints 0 (fundação), 1 (motor de corte) e 2 (MVP visual) concluídas; a próxima é a Sprint 3 (projetos e MarmorePro).
+> **Status:** em desenvolvimento. Sprints 0 (fundação), 1 (motor de corte), 2 (MVP visual) e 3 (projetos salvos) concluídas; a próxima é a Sprint 4 (integração com o MarmorePro).
 
 **Demo:** [marmo-cut.vercel.app](https://marmo-cut.vercel.app)
 
@@ -76,12 +76,15 @@ O otimizador usará **corte em guilhotina**, o tipo de corte que uma serra de po
 - [x] Aproveitamento por chapa e total, e área das peças
 - [x] Custo das chapas inteiras e do material aproveitado
 - [x] Escolha e comparação de algoritmos na tela
-- [x] Impressão em PDF e exportação em CSV
+- [x] Impressão em PDF com cabeçalho do pedido e lista completa das peças, e exportação em CSV
+- [x] Projetos salvos no navegador (criar, abrir, duplicar e excluir), com salvamento automático
+- [x] Dados do pedido (cliente, número, data, prazo e observações)
+- [x] Backup: baixar e restaurar os projetos em arquivo
+- [x] Importação da lista de peças por CSV
 
 ### Planejadas
 
 - [ ] Cálculo automático do comprimento de corte e do comprimento das bordas
-- [ ] Projetos salvos (criar, abrir, duplicar e excluir)
 - [ ] Cadastro de clientes e de materiais
 - [ ] Integração com o MarmorePro: o motor de corte vira um módulo do sistema de orçamentos
 - [ ] Projetos de corte vinculados ao cliente do MarmorePro (planos listados na ficha do cliente)
@@ -94,7 +97,7 @@ O otimizador usará **corte em guilhotina**, o tipo de corte que uma serra de po
 - [ ] Avisos de peça fora da chapa ou sobreposta a outra
 - [ ] Acabamento de bordas por lado da peça (por exemplo, borda polida ou reta)
 - [ ] Informações do pedido (cliente, pedido, material, data e prazo)
-- [ ] Importação da lista de peças por CSV ou Excel
+- [ ] Importação da lista de peças por Excel (.xlsx)
 - [ ] Salvar e reutilizar a lista de peças e os parâmetros de corte
 - [ ] Sentido do veio por peça e por chapa
 - [ ] Vários materiais e espessuras (granito, mármore, quartzo)
@@ -117,11 +120,12 @@ O projeto é organizado em sprints (Scrum).
 | 0 | Fundação | Projeto React + Vite, repositório no GitHub, deploy na Vercel | Concluída |
 | 1 | Motor de corte | Algoritmo de guilhotina, disco e refilo, rotação opcional, testes, vários algoritmos | Concluída |
 | 2 | MVP visual | Formulário, plano em SVG, custos, CSV e impressão em PDF | Concluída |
-| 3 | Projetos e MarmorePro | Projetos salvos, integração com o MarmorePro, planos vinculados ao cliente, peças importadas do orçamento do cliente, informações do pedido, importação CSV/Excel | Planejado |
-| 4 | Marmoraria | Chapas de tamanhos diferentes (inclusive quebradas e sobras), estoque de sobras, cotas, lista de cortes, recortes, acabamento de bordas, veio | Planejado |
-| 5 | Edição e relatórios | Edição manual do plano, relatório completo em PDF, etiquetas | Planejado |
-| 6 | Orçamento e nuvem | Plano de corte alimentando o orçamento, mão de obra, dados na nuvem, PWA | Planejado |
-| 7 | Beta | Login, testes com marmorarias reais, correções e lançamento | Planejado |
+| 3 | Projetos salvos | Projetos salvos no navegador, dados do pedido, backup, importação de peças por CSV, lista de peças no PDF | Concluída |
+| 4 | MarmorePro | Integração com o MarmorePro, projetos vinculados ao cliente, peças importadas do orçamento do cliente, importação de peças por Excel | Planejado |
+| 5 | Marmoraria | Chapas de tamanhos diferentes (inclusive quebradas e sobras), estoque de sobras, cotas, lista de cortes, recortes, acabamento de bordas, veio | Planejado |
+| 6 | Edição e relatórios | Edição manual do plano, relatório completo em PDF, etiquetas | Planejado |
+| 7 | Orçamento e nuvem | Plano de corte alimentando o orçamento, mão de obra, dados na nuvem, PWA | Planejado |
+| 8 | Beta | Login, testes com marmorarias reais, correções e lançamento | Planejado |
 
 **Definition of Done:** testes passando, build sem erros, funciona no celular e publicado na Vercel.
 
