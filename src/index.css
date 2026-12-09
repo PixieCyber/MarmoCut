@@ -295,6 +295,96 @@ button:focus-visible {
   color: var(--muted);
   margin-top: 8px;
 }
+.print-only,
+.only-print {
+  display: none;
+}
+
+.row.wrap {
+  flex-wrap: wrap;
+}
+.row-gap {
+  margin-top: 8px;
+}
+textarea {
+  font: inherit;
+  font-size: 14px;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  width: 100%;
+  resize: vertical;
+}
+
+.projetos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.proj {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.proj.on {
+  background: var(--bg);
+  border-color: var(--accent);
+}
+.proj-nome {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+}
+.proj-nome b {
+  font-weight: 600;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.proj-nome small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.print-only {
+  display: none;
+}
+.lista-pecas {
+  margin-top: 16px;
+}
+.lista-pecas table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.lista-pecas th,
+.lista-pecas td {
+  border: 1px solid #999;
+  padding: 4px 8px;
+  text-align: left;
+}
+.lista-pecas .num {
+  text-align: right;
+}
+.lista-pecas tr {
+  break-inside: avoid;
+}
+.lista-pecas tfoot td {
+  font-weight: 600;
+}
 
 @media (max-width: 900px) {
   .layout {
@@ -325,5 +415,19 @@ button:focus-visible {
   .result {
     border: 0;
     padding: 0;
+  }
+  .only-print,
+  .print-only {
+    display: block !important;
+  }
+  .sheet-card {
+    break-after: page;
+  }
+  .sheet-card:last-child {
+    break-after: auto;
+  }
+  .print-only {
+    font-size: 14px;
+    margin-bottom: 8px;
   }
 }

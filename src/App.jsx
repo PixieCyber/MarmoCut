@@ -1,36 +1,49 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { ALGORITMOS, compareAlgorithms, optimize } from './optimizer.js';
+import useProjetos from './useProjetos.js';
+import ProjetosPanel from './components/ProjetosPanel.jsx';
+import PedidoForm from './components/PedidoForm.jsx';
 import ChapaForm from './components/ChapaForm.jsx';
 import PecasForm from './components/PecasForm.jsx';
-import { useMemo } from 'react';
+import BackupBar from './components/BackupBar.jsx';
 import Resumo from './components/Resumo.jsx';
-import { cm, mm, uid } from './units.js';
-import PlanoChapa from './components/PlanoChapa.jsx';
-import {  m2, pct } from './units.js';
-import { ALGORITMOS, compareAlgorithms, optimize } from './optimizer.js';
 import Comparacao from './components/Comparacao.jsx';
+import ListaPecas from './components/ListaPecas.jsx';
+import PlanoChapa from './components/PlanoChapa.jsx';
 import { exportarCsv } from './exportCsv.js';
-
-const CONFIG_INICIAL = { nome: 'Granito', largura: 300, altura: 160, preco: 450, disco: 0.4, refilo: 1 };
+import { cm, m2, mm, pct, uid } from './units.js';
 
 export default function App() {
-  const [config, setConfig] = useState(CONFIG_INICIAL);
+  const { projetos, aberto, abrir, criar, duplicar, excluir, editar, adicionar } = useProjetos();
+  const { config, pieces, algoritmo } = aberto;
+  const [aba, setAba] = useState(0);
 
-  const mudarConfig = (campo, valor) => setConfig((atual) => ({ ...atual, [campo]: valor }));
-   const [pieces, setPieces] = useState([]);
-     const [aba, setAba] = useState(0);
-    const [algoritmo, setAlgoritmo] = useState('auto');
+  // Ao trocar de projeto, volta para a primeira aba.
+  const comAbaZero = (fn) => (...args) => {
+    setAba(0);
+    fn(...args);
+  };
+
+  const mudarNome = (nome) => editar(() => ({ nome }));
+  const mudarPedido = (campo, valor) => editar((p) => ({ pedido: { ...p.pedido, [campo]: valor } }));
+  const mudarConfig = (campo, valor) => editar((p) => ({ config: { ...p.config, [campo]: valor } }));
+  const setAlgoritmo = (id) => editar(() => ({ algoritmo: id }));
 
   const adicionarPeca = () =>
-    setPieces((lista) => [
-      ...lista,
-      { id: uid(), label: `Peça ${lista.length + 1}`, width: 50, height: 30, qty: 1, rotate: true },
-    ]);
+    editar((p) => ({
+      pieces: [
+        ...p.pieces,
+        { id: uid(), label: `Peça ${p.pieces.length + 1}`, width: 50, height: 30, qty: 1, rotate: true },
+      ],
+    }));
 
   const atualizarPeca = (id, mudancas) =>
-    setPieces((lista) => lista.map((p) => (p.id === id ? { ...p, ...mudancas } : p)));
+    editar((p) => ({ pieces: p.pieces.map((x) => (x.id === id ? { ...x, ...mudancas } : x)) }));
 
-  const removerPeca = (id) => setPieces((lista) => lista.filter((p) => p.id !== id));
-  // Monta os dados no formato do otimizador: tudo em milímetros.
+  const removerPeca = (id) => editar((p) => ({ pieces: p.pieces.filter((x) => x.id !== id) }));
+
+  const importarPecas = (novas) => editar((p) => ({ pieces: [...p.pieces, ...novas] }));
+
   const entrada = useMemo(
     () => ({
       sheet: { width: mm(config.largura), height: mm(config.altura) },
@@ -46,12 +59,12 @@ export default function App() {
     [config, pieces],
   );
 
-  // Roda o algoritmo. O useMemo só refaz o cálculo quando "entrada" muda.
   const resultado = useMemo(() => optimize({ ...entrada, algorithm: algoritmo }), [entrada, algoritmo]);
   const comparacao = useMemo(() => compareAlgorithms(entrada), [entrada]);
-    // Se o número de chapas diminuir, a aba escolhida pode deixar de existir.
+
   const abaAtual = Math.min(aba, Math.max(0, resultado.sheets.length - 1));
   const plano = resultado.sheets[abaAtual];
+  const { pedido } = aberto;
 
   return (
     <div className="app">
@@ -60,7 +73,7 @@ export default function App() {
           <h1>MarmoCut</h1>
           <p>Plano de corte para chapas de pedra</p>
         </div>
-                <div className="actions">
+        <div className="actions">
           <button className="ghost" disabled={!resultado.sheetCount} onClick={() => exportarCsv(resultado)}>
             Exportar CSV
           </button>
@@ -72,18 +85,43 @@ export default function App() {
 
       <main className="layout">
         <aside className="panel no-print">
+          <ProjetosPanel
+            projetos={projetos}
+            abertoId={aberto.id}
+            onAbrir={comAbaZero(abrir)}
+            onCriar={comAbaZero(criar)}
+            onDuplicar={comAbaZero(duplicar)}
+            onExcluir={comAbaZero(excluir)}
+          />
+          <PedidoForm projeto={aberto} onNome={mudarNome} onPedido={mudarPedido} />
           <ChapaForm config={config} onChange={mudarConfig} />
-                    <PecasForm
+          <PecasForm
             pieces={pieces}
             onAdd={adicionarPeca}
             onUpdate={atualizarPeca}
             onRemove={removerPeca}
           />
+          <BackupBar
+            projetos={projetos}
+            onRestaurar={comAbaZero(adicionar)}
+            onImportarPecas={importarPecas}
+          />
         </aside>
 
         <section className="result">
-          <p>
-                      {resultado.error && <div className="alert">{resultado.error}</div>}
+          <div className="print-only">
+            <h1>{aberto.nome}</h1>
+            <p>
+              {pedido.cliente && `Cliente: ${pedido.cliente} · `}
+              {pedido.numero && `Pedido ${pedido.numero} · `}
+              {pedido.data && `Data: ${new Date(pedido.data + 'T12:00').toLocaleDateString('pt-BR')} · `}
+              {pedido.prazo && `Prazo: ${new Date(pedido.prazo + 'T12:00').toLocaleDateString('pt-BR')} · `}
+              Material: {config.nome}
+            </p>
+            {pedido.obs && <p>{pedido.obs}</p>}
+          </div>
+
+          {resultado.error && <div className="alert">{resultado.error}</div>}
 
           {resultado.unplaced.length > 0 && (
             <div className="alert">
@@ -93,7 +131,8 @@ export default function App() {
           )}
 
           <Resumo resultado={resultado} areaChapa={entrada.sheet.width * entrada.sheet.height} preco={config.preco} />
-                              <div className="toolbar no-print">
+
+          <div className="toolbar no-print">
             <label className="field">
               Algoritmo
               <select value={algoritmo} onChange={(e) => setAlgoritmo(e.target.value)}>
@@ -105,10 +144,12 @@ export default function App() {
               </select>
             </label>
           </div>
+
           <div className="no-print">
-          <Comparacao linhas={comparacao} ativo={algoritmo} onEscolher={setAlgoritmo} />
+            <Comparacao linhas={comparacao} ativo={algoritmo} onEscolher={setAlgoritmo} />
           </div>
-                    {resultado.sheetCount > 0 && (
+
+          {resultado.sheetCount > 0 && (
             <>
               <div className="tabs" role="tablist">
                 {resultado.sheets.map((s, i) => (
@@ -135,10 +176,10 @@ export default function App() {
           {!resultado.sheetCount && !resultado.error && (
             <div className="empty">Adicione peças para gerar o plano de corte.</div>
           )}
-          </p>
+
+          <ListaPecas pieces={pieces} />
         </section>
       </main>
     </div>
   );
 }
-
