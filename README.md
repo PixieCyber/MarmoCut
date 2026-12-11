@@ -11,7 +11,7 @@
 <br/><br/>
 
 ![Status](https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-1e1b4b?style=for-the-badge&labelColor=4b5563)
-![Sprint](https://img.shields.io/badge/SPRINTS-0%20A%204%20CONCLU%C3%8DDAS-1e1b4b?style=for-the-badge&labelColor=4b5563)
+![Sprint](https://img.shields.io/badge/SPRINTS-0%20A%205%20CONCLU%C3%8DDAS-1e1b4b?style=for-the-badge&labelColor=4b5563)
 ![React](https://img.shields.io/badge/REACT-1e1b4b?style=for-the-badge&logo=react&logoColor=a78bfa&labelColor=4b5563)
 ![Vite](https://img.shields.io/badge/VITE-1e1b4b?style=for-the-badge&logo=vite&logoColor=a78bfa&labelColor=4b5563)
 
@@ -34,7 +34,7 @@ Em uma marmoraria, cada chapa custa caro, e a forma como as peças são distribu
 
 O MarmoCut recebe o tamanho da chapa e a lista de peças, calcula como encaixar tudo no menor número de chapas, mostra o plano de corte na tela, informa o aproveitamento e o custo, e gera o material para imprimir.
 
-> **Status:** em desenvolvimento. Sprints 0 (fundação), 1 (motor de corte), 2 (MVP visual), 3 (projetos salvos) e 4 (integração com o MarmorePro) concluídas; a próxima é a Sprint 5 (recursos de marmoraria).
+> **Status:** em desenvolvimento. Sprints 0 (fundação), 1 (motor de corte), 2 (MVP visual), 3 (projetos salvos), 4 (integração com o MarmorePro) e 5 (recursos de marmoraria, feita no MarmorePro: sobras, estoque permanente de sobras, chapas de tamanhos diferentes, veio, recortes, acabamento, cotas e ajuste manual das peças) concluídas; a próxima é a Sprint 6 (relatórios e etiquetas).
 
 **Demo:** [marmo-cut.vercel.app](https://marmo-cut.vercel.app)
 
@@ -122,7 +122,7 @@ O projeto é organizado em sprints (Scrum).
 | 2 | MVP visual | Formulário, plano em SVG, custos, CSV e impressão em PDF | Concluída |
 | 3 | Projetos salvos | Projetos salvos no navegador, dados do pedido, backup, importação de peças por CSV, lista de peças no PDF | Concluída |
 | 4 | MarmorePro | Integração com o MarmorePro, plano de corte vinculado ao orçamento e ao cliente, peças importadas do orçamento. Importação de peças por Excel segue planejada | Concluída |
-| 5 | Marmoraria | Chapas de tamanhos diferentes (inclusive quebradas e sobras), estoque de sobras, cotas, lista de cortes, recortes, acabamento de bordas, veio | Planejado |
+| 5 | Marmoraria | Chapas de tamanhos diferentes (inclusive quebradas e sobras), estoque de sobras, cotas, lista de cortes, recortes, acabamento de bordas, veio | Concluída no MarmorePro |
 | 6 | Edição e relatórios | Edição manual do plano, relatório completo em PDF, etiquetas | Planejado |
 | 7 | Orçamento e nuvem | Plano de corte alimentando o orçamento, mão de obra, dados na nuvem, PWA | Planejado |
 | 8 | Beta | Login, testes com marmorarias reais, correções e lançamento | Planejado |
