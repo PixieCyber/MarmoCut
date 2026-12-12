@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node scripts/test.mjs && node scripts/test-projetos.mjs"
+    "test": "node scripts/test.mjs && node scripts/test-projetos.mjs && node scripts/test-paridade.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

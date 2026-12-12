@@ -1,0 +1,593 @@
+{
+ "aviso": "Mesmo arquivo no MarmoCut (scripts/paridade-otimizador.json). Cada esperado = [chapas, naoEncaixadas, aproveitamento x10000]. Se mudar o algoritmo de proposito, atualize nos DOIS projetos.",
+ "casos": [
+  {
+   "entrada": {
+    "sheet": {
+     "width": 3000,
+     "height": 1800
+    },
+    "kerf": 0,
+    "trim": 0,
+    "pieces": [
+     {
+      "id": "p0",
+      "label": "P0",
+      "width": 1662,
+      "height": 590,
+      "qty": 4,
+      "rotate": false
+     },
+     {
+      "id": "p1",
+      "label": "P1",
+      "width": 1570,
+      "height": 389,
+      "qty": 1,
+      "rotate": false
+     },
+     {
+      "id": "p2",
+      "label": "P2",
+      "width": 1775,
+      "height": 879,
+      "qty": 3,
+      "rotate": true
+     }
+    ]
+   },
+   "esperado": [
+    3,
+    0,
+    5687
+   ]
+  },
+  {
+   "entrada": {
+    "sheet": {
+     "width": 3000,
+     "height": 1800
+    },
+    "kerf": 4,
+    "trim": 10,
+    "pieces": [
+     {
+      "id": "p0",
+      "label": "P0",
+      "width": 1168,
+      "height": 722,
+      "qty": 4,
+      "rotate": true
+     },
+     {
+      "id": "p1",
+      "label": "P1",
+      "width": 959,
+      "height": 782,
+      "qty": 2,
+      "rotate": true
+     },
+     {
+      "id": "p2",
+      "label": "P2",
+      "width": 347,
+      "height": 700,
+      "qty": 4,
+      "rotate": true
+     },
+     {
+      "id": "p3",
+      "label": "P3",
+      "width": 486,
+      "height": 886,
+      "qty": 1,
+      "rotate": true
+     },
+     {
+      "id": "p4",
+      "label": "P4",
+      "width": 930,
+      "height": 186,
+      "qty": 1,
+      "rotate": true
+     }
+    ]
+   },
+   "esperado": [
+    2,
+    0,
+    5971
+   ]
+  },
+  {
+   "entrada": {
+    "sheet": {
+     "width": 3000,
+     "height": 1800
+    },
+    "kerf": 4,
+    "trim": 10,
+    "pieces": [
+     {
+      "id": "p0",
+      "label": "P0",
+      "width": 335,
+      "height": 585,
+      "qty": 4,
+      "rotate": false
+     },
+     {
+      "id": "p1",
+      "label": "P1",
+      "width": 1145,
+      "height": 382,
+      "qty": 2,
+      "rotate": true
+     },
+     {
+      "id": "p2",
+      "label": "P2",
+      "width": 1339,
+      "height": 348,
+      "qty": 1,
+      "rotate": true
+     },
+     {
+      "id": "p3",
+      "label": "P3",
+      "width": 1201,
+      "height": 403,
+      "qty": 4,
+      "rotate": true
+     },
+     {
+      "id": "p4",
+      "label": "P4",
+      "width": 485,
+      "height": 303,
+      "qty": 4,
+      "rotate": true
+     },
+     {
+      "id": "p5",
+      "label": "P5",
+      "width": 988,
+      "height": 240,
+      "qty": 2,
+      "rotate": false
+     }
+    ]
+   },
+   "esperado": [
+    2,
+    0,
+    4743
+   ]
+  },
+  {
+   "entrada": {
+    "sheet": {
+     "width": 3000,
+     "height": 1800
+    },
+    "kerf": 0,
+    "trim": 0,
+    "pieces": [
+     {
+      "id": "p0",
+      "label": "P0",
+      "width": 1307,
+      "height": 708,
+      "qty": 1,
+      "rotate": true
+     },
+     {
+      "id": "p1",
+      "label": "P1",
+      "width": 1387,
+      "height": 807,
+      "qty": 2,
+      "rotate": true
+     }
+    ]
+   },
+   "esperado": [
+    1,
+    0,
+    5859
+   ]
+  },
+  {
+   "entrada": {
+    "sheet": {
+     "width": 3000,
+     "height": 1800
+    },
+    "kerf": 4,
+    "trim": 10,
+    "pieces": [
+     {
+      "id": "p0",
+      "label": "P0",
+      "width": 1526,
+      "height": 503,
+      "qty": 2,
+      "rotate": true
+     },
+     {
+      "id": "p1",
+      "label": "P1",
+      "width": 1732,
+      "height": 359,
+      "qty": 4,
+      "rotate": false
+     },
+     {
+      "id": "p2",
+      "label": "P2",
+      "width": 643,
+      "height": 860,
+      "qty": 3,
+      "rotate": false
+     },
+     {
+      "id": "p3",
+      "label": "P3",
+      "width": 283,
+      "height": 335,
+      "qty": 4,
+      "rotate": true
+     },
+     {
+      "id": "p4",
+      "label": "P4",
+      "width": 537,
+      "height": 507,
+      "qty": 4,
+      "rotate": true
+     }
+    ]
+   },
+   "esperado": [
+    2,
+    0,
+    6620
+   ]
+  },
+  {
+   "entrada": {
+    "sheet": {
+     "width": 3000,
+     "height": 1800
+    },
+    "kerf": 4,
+    "trim": 10,
+    "pieces": [
+     {
+      "id": "p0",
+      "label": "P0",
+      "width": 763,
+      "height": 264,
+      "qty": 4,
+      "rotate": false
+     },
+     {
+      "id": "p1",
+      "label": "P1",
+      "width": 1286,
+      "height": 660,
+      "qty": 2,
+      "rotate": false
+     },
+     {
+      "id": "p2",
+      "label": "P2",
+      "width": 1038,
+      "height": 369,
+      "qty": 1,
+      "rotate": true
+     }
+    ]
+   },
+   "esperado": [
+    1,
+    0,
+    5345
+   ]
+  },
+  {
+   "entrada": {
+    "sheet": {
+     "width": 3000,
+     "height": 1800
+    },
+    "kerf": 0,
+    "trim": 0,
+    "pieces": [
+     {
+      "id": "p0",
+      "label": "P0",
+      "width": 1401,
+      "height": 790,
+      "qty": 4,
+      "rotate": false
+     },
+     {
+      "id": "p1",
+      "label": "P1",
+      "width": 1297,
+      "height": 568,
+      "qty": 1,
+      "rotate": true
+     },
+     {
+      "id": "p2",
+      "label": "P2",
+      "width": 1517,
+      "height": 550,
+      "qty": 4,
+      "rotate": false
+     },
+     {
+      "id": "p3",
+      "label": "P3",
+      "width": 1395,
+      "height": 448,
+      "qty": 4,
+      "rotate": true
+     }
+    ]
+   },
+   "esperado": [
+    3,
+    0,
+    6791
+   ]
+  },
+  {
+   "entrada": {
+    "sheet": {
+     "width": 3000,
+     "height": 1800
+    },
+    "kerf": 4,
+    "trim": 10,
+    "pieces": [
+     {
+      "id": "p0",
+      "label": "P0",
+      "width": 651,
+      "height": 779,
+      "qty": 4,
+      "rotate": true
+     },
+     {
+      "id": "p1",
+      "label": "P1",
+      "width": 1724,
+      "height": 123,
+      "qty": 4,
+      "rotate": false
+     },
+     {
+      "id": "p2",
+      "label": "P2",
+      "width": 1769,
+      "height": 292,
+      "qty": 4,
+      "rotate": true
+     }
+    ]
+   },
+   "esperado": [
+    2,
+    0,
+    4577
+   ]
+  },
+  {
+   "entrada": {
+    "sheet": {
+     "width": 3000,
+     "height": 1800
+    },
+    "kerf": 4,
+    "trim": 10,
+    "pieces": [
+     {
+      "id": "p0",
+      "label": "P0",
+      "width": 1100,
+      "height": 397,
+      "qty": 1,
+      "rotate": false
+     },
+     {
+      "id": "p1",
+      "label": "P1",
+      "width": 215,
+      "height": 208,
+      "qty": 4,
+      "rotate": false
+     },
+     {
+      "id": "p2",
+      "label": "P2",
+      "width": 786,
+      "height": 493,
+      "qty": 4,
+      "rotate": false
+     },
+     {
+      "id": "p3",
+      "label": "P3",
+      "width": 1086,
+      "height": 505,
+      "qty": 2,
+      "rotate": true
+     },
+     {
+      "id": "p4",
+      "label": "P4",
+      "width": 293,
+      "height": 642,
+      "qty": 1,
+      "rotate": true
+     }
+    ]
+   },
+   "esperado": [
+    1,
+    0,
+    6390
+   ]
+  },
+  {
+   "entrada": {
+    "sheet": {
+     "width": 3000,
+     "height": 1800
+    },
+    "kerf": 0,
+    "trim": 0,
+    "pieces": [
+     {
+      "id": "p0",
+      "label": "P0",
+      "width": 1396,
+      "height": 699,
+      "qty": 2,
+      "rotate": false
+     },
+     {
+      "id": "p1",
+      "label": "P1",
+      "width": 1660,
+      "height": 167,
+      "qty": 3,
+      "rotate": false
+     },
+     {
+      "id": "p2",
+      "label": "P2",
+      "width": 1552,
+      "height": 398,
+      "qty": 3,
+      "rotate": true
+     }
+    ]
+   },
+   "esperado": [
+    2,
+    0,
+    4293
+   ]
+  },
+  {
+   "entrada": {
+    "sheet": {
+     "width": 3000,
+     "height": 1800
+    },
+    "kerf": 4,
+    "trim": 10,
+    "pieces": [
+     {
+      "id": "p0",
+      "label": "P0",
+      "width": 748,
+      "height": 646,
+      "qty": 2,
+      "rotate": false
+     },
+     {
+      "id": "p1",
+      "label": "P1",
+      "width": 1460,
+      "height": 550,
+      "qty": 3,
+      "rotate": true
+     },
+     {
+      "id": "p2",
+      "label": "P2",
+      "width": 1052,
+      "height": 330,
+      "qty": 1,
+      "rotate": true
+     }
+    ]
+   },
+   "esperado": [
+    1,
+    0,
+    6894
+   ]
+  },
+  {
+   "entrada": {
+    "sheet": {
+     "width": 3000,
+     "height": 1800
+    },
+    "kerf": 4,
+    "trim": 10,
+    "pieces": [
+     {
+      "id": "p0",
+      "label": "P0",
+      "width": 245,
+      "height": 360,
+      "qty": 3,
+      "rotate": false
+     },
+     {
+      "id": "p1",
+      "label": "P1",
+      "width": 1039,
+      "height": 828,
+      "qty": 2,
+      "rotate": true
+     },
+     {
+      "id": "p2",
+      "label": "P2",
+      "width": 212,
+      "height": 892,
+      "qty": 1,
+      "rotate": true
+     },
+     {
+      "id": "p3",
+      "label": "P3",
+      "width": 1699,
+      "height": 297,
+      "qty": 1,
+      "rotate": true
+     },
+     {
+      "id": "p4",
+      "label": "P4",
+      "width": 419,
+      "height": 365,
+      "qty": 1,
+      "rotate": true
+     },
+     {
+      "id": "p5",
+      "label": "P5",
+      "width": 488,
+      "height": 646,
+      "qty": 4,
+      "rotate": true
+     }
+    ]
+   },
+   "esperado": [
+    1,
+    0,
+    7579
+   ]
+  }
+ ]
+}
