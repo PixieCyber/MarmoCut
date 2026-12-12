@@ -59,4 +59,27 @@ assert.equal(r.erros.length, 3);
 
 assert.equal(lerPecasCsv('').erros.length, 1);
 
+// nome entre aspas com vírgula e com ponto e vírgula dentro
+r = lerPecasCsv('Nome,Largura,Altura,Quantidade\n"Bancada, cozinha",240,62,1\n"Pia; ilha",100,50,2');
+assert.equal(r.erros.length, 0);
+assert.equal(r.pecas.length, 2);
+assert.equal(r.pecas[0].label, 'Bancada, cozinha');
+assert.equal(r.pecas[1].label, 'Pia; ilha');
+assert.equal(r.pecas[1].qty, 2);
+
+// aspas duplas dentro do nome e decimal com vírgula entre aspas
+r = lerPecasCsv('"Tampo ""grande""","240,5",60,1');
+assert.equal(r.pecas[0].label, 'Tampo "grande"');
+assert.equal(r.pecas[0].width, 240.5);
+
+// separador detectado por várias linhas: vírgula dentro de aspas no cabeçalho não engana
+r = lerPecasCsv('"Peça, nome";Largura;Altura\nA;10;20\nB;30;40');
+assert.equal(r.pecas.length, 2);
+
+// quebra de linha dentro das aspas e tabulação
+r = lerPecasCsv('"Linha1\nLinha2";10;20');
+assert.equal(r.pecas[0].label, 'Linha1\nLinha2');
+r = lerPecasCsv('A\t10\t20\t3');
+assert.equal(r.pecas[0].qty, 3);
+
 console.log('Testes de projetos, backup e CSV passaram.');
